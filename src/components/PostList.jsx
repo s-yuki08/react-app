@@ -1,5 +1,5 @@
-import { posts } from './data/posts'
-import './App.css'
+import { posts } from '../data/posts'
+import '../App.css'
 
 const App = () => (
     <main>
