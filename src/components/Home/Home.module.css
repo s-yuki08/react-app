@@ -70,13 +70,6 @@
   gap: 8px;
 }
 
-.posts__list-body-category {
-  padding: 4px 8px;
-  background-color: #e5e7eb;
-  font-size: 0.85rem;
-  border-radius: 9999px;
-}
-
 .posts__list-body-title {
   font-size: 1.15rem;
   font-weight: 700;
