@@ -72,12 +72,51 @@ const Contact = () => {
     // 送信開始
     setIsSubmitting(true)
 
-    // 送信処理
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+    try {
+      const res = await fetch(
+        'https://1hmfpsvto6.execute-api.ap-northeast-1.amazonaws.com/dev/contacts',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            name: form.name,
+            email: form.email,
+            message: form.message,
+          }),
+        }
+      )
 
-    alert('送信しました')
+      if (!res.ok) {
+        throw new Error('送信に失敗しました')
+      }
 
-    // フォームをクリア
+      alert('送信しました')
+
+      // フォームをクリア
+      setForm({
+        name: '',
+        email: '',
+        message: '',
+      })
+
+      setErrors({
+        name: '',
+        email: '',
+        message: '',
+      })
+    } catch (error) {
+      console.error(error)
+      alert('送信に失敗しました')
+
+    } finally {
+      // 送信終了
+      setIsSubmitting(false)
+    }
+  }
+
+  const handleClear = () => {
     setForm({
       name: '',
       email: '',
@@ -89,20 +128,7 @@ const Contact = () => {
       email: '',
       message: '',
     })
-
-    // 送信終了
-    setIsSubmitting(false)
   }
-
-  const handleClear = () => {
-    setForm({
-      name: '',
-      email: '',
-      message: '',
-    })
-  }
-
-
 
   return (
     <div className={classes.contact}>
