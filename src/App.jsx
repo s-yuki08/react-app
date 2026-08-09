@@ -1,5 +1,7 @@
+import { Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
-import PostList from './components/Home'
+import Home from './components/Home'
+import PostDetail from './components/PostDetail'
 import './App.css'
 
 const App = () => (
@@ -7,7 +9,10 @@ const App = () => (
     <Header />
 
     <main>
-      <PostList />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/posts/:id" element={<PostDetail />} />
+      </Routes>
     </main>
   </>
 )
