@@ -8,6 +8,15 @@ const Contact = () => {
     message: '',
   })
 
+
+  const [errors, setErrors] = useState({
+    name: '',
+    email: '',
+    message: '',
+  })
+
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
   const handleChange = (e) => {
     const { name, value } = e.target
 
@@ -17,12 +26,72 @@ const Contact = () => {
     })
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
 
-    console.log(form)
+    const newErrors = {
+      name: '',
+      email: '',
+      message: '',
+    }
 
-    alert('お問い合わせを送信しました')
+    // お名前
+    if (!form.name) {
+      newErrors.name = 'お名前を入力してください'
+    } else if (form.name.length > 30) {
+      newErrors.name = 'お名前は30文字以内で入力してください'
+    }
+
+    // メールアドレス
+    if (!form.email) {
+      newErrors.email = 'メールアドレスを入力してください'
+    } else if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)
+    ) {
+      newErrors.email = '正しいメールアドレスを入力してください'
+    }
+
+    // 本文
+    if (!form.message) {
+      newErrors.message = '本文を入力してください'
+    } else if (form.message.length > 500) {
+      newErrors.message = '本文は500文字以内で入力してください'
+    }
+
+    setErrors(newErrors)
+
+    // エラーがあれば送信しない
+    if (
+      newErrors.name ||
+      newErrors.email ||
+      newErrors.message
+    ) {
+      return
+    }
+
+    // 送信開始
+    setIsSubmitting(true)
+
+    // 送信処理
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+
+    alert('送信しました')
+
+    // フォームをクリア
+    setForm({
+      name: '',
+      email: '',
+      message: '',
+    })
+
+    setErrors({
+      name: '',
+      email: '',
+      message: '',
+    })
+
+    // 送信終了
+    setIsSubmitting(false)
   }
 
   const handleClear = () => {
@@ -32,6 +101,8 @@ const Contact = () => {
       message: '',
     })
   }
+
+
 
   return (
     <div className={classes.contact}>
@@ -51,15 +122,22 @@ const Contact = () => {
             お名前
           </label>
 
-          <input
-            id="name"
-            type="text"
-            name="name"
-            value={form.name}
-            onChange={handleChange}
-            className={classes.contact__input}
-            required
-          />
+          <div className={classes['contact__input-wrap']}>
+            <input
+              id="name"
+              type="text"
+              name="name"
+              value={form.name}
+              onChange={handleChange}
+              className={classes.contact__input}
+              disabled={isSubmitting}
+            />
+            {errors.name && (
+              <p className={classes.contact__error}>
+                {errors.name}
+              </p>
+            )}
+          </div>
         </div>
 
         <div className={classes.contact__item}>
@@ -70,15 +148,22 @@ const Contact = () => {
             メールアドレス
           </label>
 
-          <input
-            id="email"
-            type="email"
-            name="email"
-            value={form.email}
-            onChange={handleChange}
-            className={classes.contact__input}
-            required
-          />
+          <div className={classes['contact__input-wrap']}>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              value={form.email}
+              onChange={handleChange}
+              className={classes.contact__input}
+              disabled={isSubmitting}
+            />
+            {errors.email && (
+              <p className={classes.contact__error}>
+                {errors.email}
+              </p>
+            )}
+          </div>
         </div>
 
         <div className={classes.contact__item}>
@@ -89,20 +174,28 @@ const Contact = () => {
             本文
           </label>
 
-          <textarea
-            id="message"
-            name="message"
-            value={form.message}
-            onChange={handleChange}
-            className={classes.contact__textarea}
-            required
-          />
+          <div className={classes['contact__input-wrap']}>
+            <textarea
+              id="message"
+              name="message"
+              value={form.message}
+              onChange={handleChange}
+              className={classes.contact__textarea}
+              disabled={isSubmitting}
+            />
+            {errors.message && (
+              <p className={classes.contact__error}>
+                {errors.message}
+              </p>
+            )}
+          </div>
         </div>
 
         <div className={classes.contact__buttons}>
           <button
             type="submit"
             className={classes.contact__button}
+            disabled={isSubmitting}
           >
             送信
           </button>
@@ -110,8 +203,9 @@ const Contact = () => {
 
           <button
             type="button"
-            className={classes.contact__button}
+            className={classes['contact__button-white']}
             onClick={handleClear}
+            disabled={isSubmitting}
           >
             クリア
           </button>
